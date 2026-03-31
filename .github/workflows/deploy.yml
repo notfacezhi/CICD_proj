@@ -49,15 +49,11 @@ jobs:
             echo "=========================================="
 
             # 进入项目目录（第一次需要手动创建）
-            cd /var/www/demo-cd || exit 1
+            cd /home/ecs-assist-user/hz/code/CICD_proj 
 
             # 拉取最新代码
             echo "→ 拉取最新代码"
             git pull origin main
-
-            # 如果是静态网页，直接复制到 web 目录
-            echo "→ 部署文件"
-            cp -r index.html /var/www/html/
 
             echo "=========================================="
             echo "部署完成！$(date)"
