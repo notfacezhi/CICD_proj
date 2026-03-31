@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>自动部署测试</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        h1 { color: #333; }
+        .info {
+            background: #f0f0f0;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        .badge {
+            display: inline-block;
+            background: #4CAF50;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+        #time { color: #667eea; font-weight: bold; font-size: 18px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>🚀 自动部署测试页面</h1>
+        <span class="badge">CD测试中</span>
+
+        <div class="info">
+            <p>如果你看到这个页面，说明自动部署成功了！</p>
+            <p>最后部署时间：<span id="time">加载中...</span></p>
+        </div>
+
+        <h2>修改代码触发自动部署：</h2>
+        <ol>
+            <li>修改 index.html</li>
+            <li>git commit</li>
+            <li>git push</li>
+            <li>等待几秒，刷新页面就能看到变化！</li>
+        </ol>
+    </div>
+
+    <script>
+        // 显示当前时间，证明这是最新部署的版本
+        document.getElementById('time').textContent = new Date().toLocaleString('zh-CN');
+
+        // 每次修改这里，push后就能看到效果
+        console.log('版本：' + new Date().toISOString());
+    </script>
+</body>
+</html>

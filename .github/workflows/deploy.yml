@@ -1,0 +1,64 @@
+# ============================================================
+# 方案2：GitHub Actions 自动部署
+# ============================================================
+#
+# 工作流程：
+#   你 push 到 GitHub → GitHub Actions 运行 → SSH 连接你的服务器 → 执行部署命令
+#
+# 优点：
+#   - GitHub 界面可以看到部署日志
+#   - 不需要在自己服务器上装额外软件
+#   - 配置简单，一条命令搞定
+#
+# 缺点：
+#   - 依赖 GitHub（如果 GitHub 挂了就部署不了）
+#   - 需要把服务器信息给 GitHub（SSH密钥）
+#
+# ============================================================
+
+name: 自动部署 (方案2)
+
+# 当 push 到 main 分支时触发
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 第一步：检出代码
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      # 第二步：通过 SSH 连接服务器执行命令
+      - name: 部署到服务器
+        uses: appleboy/ssh-action@v1.0.0
+        with:
+          # 这些变量需要在 GitHub Settings → Secrets 中配置
+          host: ${{ secrets.SERVER_HOST }}        # 服务器 IP 或域名
+          username: ${{ secrets.SERVER_USER }}     # 服务器用户名
+          key: ${{ secrets.SSH_PRIVATE_KEY }}      # SSH 私钥
+          port: ${{ secrets.SSH_PORT || 22 }}      # SSH 端口，默认 22
+
+          # 在服务器上执行的命令
+          script: |
+            echo "=========================================="
+            echo "开始部署..."
+            echo "=========================================="
+
+            # 进入项目目录（第一次需要手动创建）
+            cd /var/www/demo-cd || exit 1
+
+            # 拉取最新代码
+            echo "→ 拉取最新代码"
+            git pull origin main
+
+            # 如果是静态网页，直接复制到 web 目录
+            echo "→ 部署文件"
+            cp -r index.html /var/www/html/
+
+            echo "=========================================="
+            echo "部署完成！$(date)"
+            echo "=========================================="
